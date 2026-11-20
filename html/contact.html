@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Mijn Reis naar Italië</title>
+    <link rel="stylesheet" href="../css/hoofdpagina.css">
+</head>
+<body>
+
+    
+    <header class="navbar">
+        <div class="logo">
+            <img src="https://flagcdn.com/w40/it.png" alt="Italië vlag" class="profile-pic">
+            <span>Portfolio</span>
+        </div>
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="overzicht.html">Reisroute</a>
+            <a href="over-ons.html">Bestemmingen</a>
+            <a href="vaardigheden.html">Vaardigheden</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
+
+    
+    <main class="main-container">
+
+        <section class="hero-section">
+            <div class="hero-text">
+                <h1>Neem Contact Op</h1>
+                <p>Heb je vragen over deze Italië-rondreis, wil je meer weten over de website of heb je een opmerking? Vul gerust het formulier in of stuur ons een berichtje!</p>
+            </div>
+        </section>
+
+        
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+            
+            
+            <article class="card" style="flex: 2; min-width: 300px;">
+                <h2>Stuur een bericht</h2>
+                <form action="#" method="POST" style="width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 15px;">
+                    <div>
+                        <label for="naam" style="display: block; font-size: 14px; margin-bottom: 5px; font-weight: 500;">Jouw Naam</label>
+                        <input type="text" id="naam" name="naam" placeholder="Bijv. Jan de Vries" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit;">
+                    </div>
+                    <div>
+                        <label for="email" style="display: block; font-size: 14px; margin-bottom: 5px; font-weight: 500;">E-mailadres</label>
+                        <input type="email" id="email" name="email" placeholder="jouw@email.nl" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit;">
+                    </div>
+                    <div>
+                        <label for="bericht" style="display: block; font-size: 14px; margin-bottom: 5px; font-weight: 500;">Je Bericht</label>
+                        <textarea id="bericht" name="bericht" rows="5" placeholder="Typ hier je bericht..." required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" style="cursor: pointer; align-self: flex-start;">Verstuur Bericht</button>
+                </form>
+            </article>
+
+            
+            <article class="card" style="flex: 1; min-width: 250px;">
+                <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80" alt="Italië sfeer" class="card-img" style="height: 150px;">
+                <h2>Direct contact</h2>
+                <p>Je kunt ons ook direct bereiken via onderstaande gegevens:</p>
+                <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
+                    <p>📧 <strong>E-mail:</strong> info@schoolproject.nl</p>
+                    <p>📞 <strong>Telefoon:</strong> 010 - 123 45 67</p>
+                    <p>📍 <strong>Locatie:</strong> Nederland / Italië</p>
+                </div>
+            </article>
+
+        </div>
+
+    </main>
+
+    
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>E-mail: info@schoolproject.nl</p>
+                <p>Telefoon: 010 - 123 45 67</p>
+            </div>
+            <div class="footer-section">
+                <h3>Copyright</h3>
+                <p>&copy; 2026 Schoolproject. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
