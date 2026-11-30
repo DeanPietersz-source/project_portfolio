@@ -5,10 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - Mijn Reis naar Italië</title>
     <link rel="stylesheet" href="css/hoofdpagina.css">
+    <link rel="stylesheet" href="css/dark.css">
 </head>
 <body>
-
-    
     <header class="navbar">
         <div class="logo">
             <img src="https://flagcdn.com/w40/it.png" alt="Italië vlag" class="profile-pic">
@@ -20,6 +19,7 @@
             <a href="html/over-ons.html">Bestemmingen</a>
             <a href="html/vaardigheden.html">Vaardigheden</a>
             <a href="html/contact.html">Contact</a>
+            <button id="theme-toggle" class="theme-toggle" type="button">Dark Mode</button>
         </nav>
     </header>
 
@@ -29,12 +29,36 @@
                     
         <section class="wireframe-hero">
             <div class="hero-text-box">
-                <h1>Welkom op mijn Italië Portfolio</h1>
+                <h1 id="hero-text-h1">Welkom op mijn Italië Portfolio</h1>
                 <p>Ontdek mijn reis door het sfeervolle Italië. Van historische steden tot prachtige landschappen en de beste culinaire ervaringen. Deze website neemt je mee langs de mooiste bestemmingen en hoogtepunten van de rondreis.</p>
             </div>
             <div class="hero-image-frame">
                 <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80" alt="Italië Landschap" class="card-img">
             </div>
+        </section>
+
+        <section class="countdown-section" aria-labelledby="countdown-title">
+            <h2 id="countdown-title">Countdown naar de inleverdatum</h2>
+            <p>Je project moet uiterlijk 18 december 2026 om 23:59 ingeleverd zijn.</p>
+            <div class="countdown-values" aria-label="Resterende tijd">
+                <div class="countdown-unit">
+                    <span id="countdown-days">00</span>
+                    <span>Dagen</span>
+                </div>
+                <div class="countdown-unit">
+                    <span id="countdown-hours">00</span>
+                    <span>Uren</span>
+                </div>
+                <div class="countdown-unit">
+                    <span id="countdown-minutes">00</span>
+                    <span>Minuten</span>
+                </div>
+                <div class="countdown-unit">
+                    <span id="countdown-seconds">00</span>
+                    <span>Seconden</span>
+                </div>
+            </div>
+            <p id="countdown-status" class="countdown-status" aria-live="polite"></p>
         </section>
 
         
@@ -90,5 +114,8 @@
         </div>
     </footer>
 
+  <script src="js/theme.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/cookies.js"></script>
 </body>
 </html>

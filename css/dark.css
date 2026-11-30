@@ -1,0 +1,116 @@
+body {
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle {
+    padding: 8px 12px;
+    border: 1px solid #009246;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #176b3a;
+    font: inherit;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background-color: #eaf5ee;
+}
+
+body.dark-mode {
+    background-color: #171a18;
+    color: #e8eee9;
+    color-scheme: dark;
+}
+
+body.dark-mode .navbar,
+body.dark-mode .site-footer,
+body.dark-mode .hero-text,
+body.dark-mode .hero-text-box,
+body.dark-mode .hero-image-frame,
+body.dark-mode .wireframe-small-box,
+body.dark-mode .card,
+body.dark-mode .contact-cta,
+body.dark-mode .countdown-section {
+    background-color: #232925;
+    color: #e8eee9;
+}
+
+body.dark-mode .logo,
+body.dark-mode .hero-text-box h1,
+body.dark-mode .card h2,
+body.dark-mode .card p,
+body.dark-mode .nav-links a,
+body.dark-mode .footer-section,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode p,
+body.dark-mode small,
+body.dark-mode label {
+    color: #e8eee9;
+}
+
+body.dark-mode .nav-links a:hover,
+body.dark-mode .nav-links a.active {
+    color: #70d69b;
+}
+
+body.dark-mode .hero-text-box,
+body.dark-mode .hero-image-frame,
+body.dark-mode .card,
+body.dark-mode .contact-cta,
+body.dark-mode .countdown-section,
+body.dark-mode .wireframe-small-box {
+    border-color: #59645d;
+}
+
+body.dark-mode .countdown-unit {
+    background-color: #303832;
+}
+
+body.dark-mode .countdown-unit span:first-child {
+    color: #70d69b;
+}
+
+body.dark-mode .site-footer {
+    border-top-color: #39423c;
+}
+
+body.dark-mode .route-tabel td {
+    border-color: #59645d;
+}
+
+body.dark-mode .route-tabel tr:nth-child(even) {
+    background-color: #2b322d;
+}
+
+body.dark-mode .card div[style*="background"] {
+    background-color: #303832 !important;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background-color: #303832 !important;
+    color: #e8eee9;
+    border-color: #59645d !important;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #b5c0b8;
+}
+
+body.dark-mode a {
+    color: #8edcac;
+}
+
+body.dark-mode .theme-toggle {
+    background-color: #303832;
+    color: #e8eee9;
+    border-color: #70d69b;
+}
+
+body.dark-mode .theme-toggle:hover {
+    background-color: #3a463d;
+}

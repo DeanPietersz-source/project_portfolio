@@ -93,6 +93,45 @@ body {
     display: block;
 }
 
+.countdown-section {
+    margin-bottom: 30px;
+    padding: 25px;
+    background-color: #ffffff;
+    border: 2px dashed #333;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.countdown-section h2 {
+    margin-bottom: 8px;
+}
+
+.countdown-values {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.countdown-unit {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 8px;
+    background-color: #f3f7f4;
+    border-radius: 4px;
+}
+
+.countdown-unit span:first-child {
+    color: #176b3a;
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.countdown-status {
+    margin-top: 12px;
+}
+
 .cards-section {
     display: flex;
     gap: 20px;
@@ -177,6 +216,12 @@ body {
     justify-content: space-between;
 }
 
+@media (max-width: 600px) {
+    .countdown-values {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 
 .route-tabel {
     width: 100%;
@@ -198,4 +243,23 @@ body {
 
 .route-tabel tr:nth-child(even) {
     background-color: #f9f9f9;
+}
+
+body {
+  background-color: #ffffff;
+  color: #111111;
+}
+
+body.dark-mode {
+  background-color: #121212;
+  color: #f5f5f5;
+}
+
+body.dark-mode .hero-text-box {
+  background-color: #1e1e1e;
+  color: rgb(224, 218, 218);
+}
+
+body.dark-mode #hero-text-h1 {
+  color: rgb(224, 218, 218);
 }
