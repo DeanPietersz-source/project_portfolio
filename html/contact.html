@@ -15,12 +15,19 @@
             <img src="https://flagcdn.com/w40/it.png" alt="Italië vlag" class="profile-pic">
             <span>Portfolio</span>
         </div>
-        <nav class="nav-links">
+        <button class="menu-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="site-navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="nav-links" id="site-navigation" aria-label="Hoofdnavigatie">
             <a href="../index.html">Home</a>
             <a href="overzicht.html">Reisroute</a>
             <a href="over-ons.html">Bestemmingen</a>
             <a href="vaardigheden.html">Vaardigheden</a>
             <a href="contact.html" class="active">Contact</a>
+            <a href="presentatie.html">Presentatie</a>
+            <a href="reflectie.html">Reflectie</a>
             <button id="theme-toggle" class="theme-toggle" type="button">Dark Mode</button>
         </nav>
     </header>
@@ -30,8 +37,8 @@
 
         <section class="hero-section">
             <div class="hero-text">
-                <h1>Neem Contact Op</h1>
-                <p>Heb je vragen over deze Italië-rondreis, wil je meer weten over de website of heb je een opmerking? Vul gerust het formulier in of stuur ons een berichtje!</p>
+                <h1>Contact</h1>
+                <p>Heb je een vraag over mijn website? Je kunt me mailen. Het formulier hieronder is nog een voorbeeld en verstuurt geen bericht.</p>
             </div>
         </section>
 
@@ -40,8 +47,8 @@
             
             
             <article class="card" style="flex: 2; min-width: 300px;">
-                <h2>Stuur een bericht</h2>
-                <form action="#" method="POST" style="width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 15px;">
+                <h2>Contactformulier</h2>
+                <form id="form0" action="#" method="POST" style="width: 100%; margin-top: 15px; display: flex; flex-direction: column; gap: 15px;">
                     <div>
                         <label for="naam" style="display: block; font-size: 14px; margin-bottom: 5px; font-weight: 500;">Jouw Naam</label>
                         <input type="text" id="naam" name="naam" placeholder="Bijv. Jan de Vries" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit;">
@@ -54,19 +61,17 @@
                         <label for="bericht" style="display: block; font-size: 14px; margin-bottom: 5px; font-weight: 500;">Je Bericht</label>
                         <textarea id="bericht" name="bericht" rows="5" placeholder="Typ hier je bericht..." required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
                     </div>
-                    <button type="submit" class="submit-btn" style="cursor: pointer; align-self: flex-start;">Verstuur Bericht</button>
+                    <button onclick="submitForm()" type="button" class="submit-btn" style="cursor: pointer; align-self: flex-start;">Test de melding</button>
                 </form>
             </article>
 
             
             <article class="card" style="flex: 1; min-width: 250px;">
                 <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80" alt="Italië sfeer" class="card-img" style="height: 150px;">
-                <h2>Direct contact</h2>
-                <p>Je kunt ons ook direct bereiken via onderstaande gegevens:</p>
+                <h2>Mijn gegevens</h2>
+                <p>Mailen kan ook rechtstreeks:</p>
                 <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
-                    <p>📧 <strong>E-mail:</strong> info@schoolproject.nl</p>
-                    <p>📞 <strong>Telefoon:</strong> 010 - 123 45 67</p>
-                    <p>📍 <strong>Locatie:</strong> Nederland / Italië</p>
+                    <p>📧 <strong>E-mail:</strong> <a href="mailto:9033838@student.zadkine.nl">9033838@student.zadkine.nl</a></p>
                 </div>
             </article>
 
@@ -79,8 +84,9 @@
         <div class="footer-content">
             <div class="footer-section">
                 <h3>Contact</h3>
-                <p>E-mail: info@schoolproject.nl</p>
-                <p>Telefoon: 010 - 123 45 67</p>
+                <a href="mailto:9033838@student.zadkine.nl">9033838@student.zadkine.nl</a>
+                <br>
+                <a href="tel:+31612345678">0612345678</a>
             </div>
             <div class="footer-section">
                 <h3>Copyright</h3>
@@ -90,5 +96,7 @@
     </footer>
 
     <script src="../js/theme.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/contact.js" defer></script>
 </body>
 </html>

@@ -13,12 +13,19 @@
             <img src="https://flagcdn.com/w40/it.png" alt="Italië vlag" class="profile-pic">
             <span>Portfolio</span>
         </div>
-        <nav class="nav-links">
+        <button class="menu-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="site-navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="nav-links" id="site-navigation" aria-label="Hoofdnavigatie">
             <a href="index.html" class="active">Home</a>
             <a href="html/overzicht.html">Reisroute</a>
             <a href="html/over-ons.html">Bestemmingen</a>
             <a href="html/vaardigheden.html">Vaardigheden</a>
             <a href="html/contact.html">Contact</a>
+            <a href="html/presentatie.html">Presentatie</a>
+            <a href="html/reflectie.html">Reflectie</a>
             <button id="theme-toggle" class="theme-toggle" type="button">Dark Mode</button>
         </nav>
     </header>
@@ -29,8 +36,8 @@
                     
         <section class="wireframe-hero">
             <div class="hero-text-box">
-                <h1 id="hero-text-h1">Welkom op mijn Italië Portfolio</h1>
-                <p>Ontdek mijn reis door het sfeervolle Italië. Van historische steden tot prachtige landschappen en de beste culinaire ervaringen. Deze website neemt je mee langs de mooiste bestemmingen en hoogtepunten van de rondreis.</p>
+                <h1 id="hero-text-h1">Mijn Italiëproject</h1>
+                <p>Voor dit project heb ik een route door Italië samengesteld. Op deze site vind je de planning, een paar plekken die ik heb gekozen en wat ik tijdens het bouwen van de website heb uitgeprobeerd.</p>
             </div>
             <div class="hero-image-frame">
                 <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80" alt="Italië Landschap" class="card-img">
@@ -62,30 +69,42 @@
         </section>
 
         
-        <section class="cards-section">
-            
+        <h2 id="pages-title">Alle pagina's</h2>
+        <section class="cards-section" aria-labelledby="pages-title">
             <article class="card">
-                <div class="wireframe-small-box">
-                    <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=300&q=80" alt="Reisroute" class="card-img">
-                </div>
-                <h2>Mijn projecten</h2>
-                <p>Bekijk de complete planning van dag tot dag langs historische steden en prachtige landschappen.</p>
+                <h2>Reisroute</h2>
+                <p>Bekijk de route van Rome via Florence naar Venetië.</p>
+                <a href="html/overzicht.html" class="submit-btn">Bekijk route</a>
             </article>
 
             <article class="card">
-                <div class="wireframe-small-box">
-                    <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=300&q=80" alt="Bestemmingen" class="card-img">
-                </div>
                 <h2>Bestemmingen</h2>
-                <p>Ontdek de mooiste steden van Italië met handige hoogtepunten en culinaire tips.</p>
+                <p>Ik heb een paar bezienswaardigheden en eettips voor Rome en Venetië verzameld.</p>
+                <a href="html/over-ons.html" class="submit-btn">Bekijk bestemmingen</a>
             </article>
 
             <article class="card">
-                <div class="wireframe-small-box">
-                    <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=300&q=80" alt="Contact" class="card-img">
-                </div>
+                <h2>Vaardigheden</h2>
+                <p>Bekijk welke onderdelen ik met HTML, CSS en JavaScript heb gemaakt.</p>
+                <a href="html/vaardigheden.html" class="submit-btn">Bekijk vaardigheden</a>
+            </article>
+
+            <article class="card">
                 <h2>Contact</h2>
-                <p>Heb je vragen over de reis of de website? Neem eenvoudig contact met mij op.</p>
+                <p>Een vraag over mijn project? Op de contactpagina staan mijn gegevens.</p>
+                <a href="html/contact.html" class="submit-btn">Contactgegevens</a>
+            </article>
+
+            <article class="card">
+                <h2>Presentatie</h2>
+                <p>Bekijk de uitleg over het project en de onderdelen van de website.</p>
+                <a href="html/presentatie.html" class="submit-btn">Bekijk presentatie</a>
+            </article>
+
+            <article class="card">
+                <h2>Reflectie</h2>
+                <p>Lees terug wat goed ging en wat ik een volgende keer anders wil doen.</p>
+                <a href="html/reflectie.html" class="submit-btn">Bekijk reflectie</a>
             </article>
 
         </section>
@@ -93,7 +112,7 @@
         
         <section class="contact-cta">
             <h2>Vragen over de reis?</h2>
-            <p>Wil je meer weten over deze route door Italië of wil je contact opnemen?</p>
+            <p>Bekijk de route of stuur me een bericht.</p>
             <a href="html/contact.html" class="submit-btn">Ga naar Contact</a>
         </section>
 
@@ -104,8 +123,9 @@
         <div class="footer-content">
             <div class="footer-section">
                 <h3>Contact</h3>
-                <p>E-mail: info@schoolproject.nl</p>
-                <p>Telefoon: 010 - 123 45 67</p>
+                <a href="mailto:9033838@student.zadkine.nl">9033838@student.zadkine.nl</a>
+            </br>
+                <a href="tel:+31612345678">0612345678</a>
             </div>
             <div class="footer-section">
                 <h3>Copyright</h3>
@@ -115,7 +135,9 @@
     </footer>
 
   <script src="js/theme.js"></script>
+  <script src="js/nav.js"></script>
   <script src="js/script.js"></script>
   <script src="js/cookies.js"></script>
+  <script src="js/index.js"></script>
 </body>
 </html>

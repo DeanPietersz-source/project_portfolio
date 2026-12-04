@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reflectie op het maken van het Italië-portfolio en persoonlijke verbeterpunten.">
+    <title>Reflectie - Mijn Reis naar Italië</title>
+    <link rel="stylesheet" href="../css/hoofdpagina.css">
+    <link rel="stylesheet" href="../css/dark.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <img src="https://flagcdn.com/w40/it.png" alt="Italië vlag" class="profile-pic">
+            <span>Portfolio</span>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="site-navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="nav-links" id="site-navigation" aria-label="Hoofdnavigatie">
+            <a href="../index.html">Home</a>
+            <a href="overzicht.html">Reisroute</a>
+            <a href="over-ons.html">Bestemmingen</a>
+            <a href="vaardigheden.html">Vaardigheden</a>
+            <a href="contact.html">Contact</a>
+            <a href="presentatie.html">Presentatie</a>
+            <a href="reflectie.html" class="active" aria-current="page">Reflectie</a>
+            <button id="theme-toggle" class="theme-toggle" type="button">Dark Mode</button>
+        </nav>
+    </header>
+
+    <main class="main-container reflection-document">
+        <h1>Reflectie op mijn werkwijze</h1>
+        <p class="reflection-intro">
+            Hier kijk ik terug op het maken van mijn Italiëportfolio: wat goed ging,
+            wat beter kon en wat ik meeneem naar een volgend project.
+        </p>
+
+        <div class="reflection-grid">
+            <section class="reflection-section">
+                <h2>Mijn project</h2>
+                <p>
+                    Voor school heb ik een portfolio gemaakt rond een geplande reis door Italië.
+                    Op de site staan de route, informatie over een paar bestemmingen en onderdelen
+                    die ik met HTML, CSS en JavaScript heb gemaakt.
+                </p>
+            </section>
+
+            <section class="reflection-section">
+                <h2>Wat ging goed?</h2>
+                <p>
+                    Ik heb de pagina's dezelfde navigatie en opmaak gegeven. Op een smal scherm
+                    neemt een gewone navigatie veel ruimte in, dus heb ik er een uitklapbaar menu
+                    van gemaakt. Het menu sluit ook weer nadat je een pagina hebt gekozen.
+                </p>
+            </section>
+
+            <section class="reflection-section">
+                <h2>Wat kon beter?</h2>
+                <p>
+                    Ik had eerder op een telefoon moeten testen. Nu keek ik pas later of de
+                    navigatie daar prettig werkte. De navigatie staat bovendien op meerdere
+                    pagina's apart in de code. Daardoor moet ik een wijziging op meer plekken
+                    controleren.
+                </p>
+            </section>
+
+            <section class="reflection-section">
+                <h2>Wat heb ik hiervan geleerd?</h2>
+                <p>
+                    Een pagina die op mijn eigen scherm goed lijkt, werkt niet automatisch
+                    prettig op een telefoon. Ik wil voortaan na een wijziging meteen op een
+                    smal scherm testen en controleren of ik de onderdelen met het toetsenbord
+                    kan gebruiken.
+                </p>
+            </section>
+
+            <section class="reflection-section reflection-action">
+                <h2>Mijn verbeterpunten en actieplan</h2>
+                <ol>
+                    <li>
+                        Bij een volgend project maak ik vooraf een korte planning en noteer ik
+                        welke pagina's en functies ik moet maken.
+                    </li>
+                    <li>
+                        Ik test nieuwe onderdelen op een telefoon en een groter scherm, en
+                        probeer ze ook met het toetsenbord.
+                    </li>
+                    <li>
+                        Ik zoek uit hoe ik onderdelen zoals de navigatie op één plek kan
+                        aanpassen in plaats van op elke pagina apart.
+                    </li>
+                </ol>
+            </section>
+        </div>
+
+        <button class="submit-btn reflection-print" id="print-reflection" type="button">
+            Afdrukken of opslaan als PDF
+        </button>
+    </main>
+
+    <script src="../js/theme.js"></script>
+    <script src="../js/nav.js"></script>
+    <script>
+        document.getElementById("print-reflection").addEventListener("click", () => {
+            window.print();
+        });
+    </script>
+</body>
+</html>

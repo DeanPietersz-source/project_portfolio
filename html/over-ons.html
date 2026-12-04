@@ -15,12 +15,19 @@
             <img src="https://flagcdn.com/w40/it.png" alt="Italië vlag" class="profile-pic">
             <span>Portfolio</span>
         </div>
-        <nav class="nav-links">
+        <button class="menu-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="site-navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="nav-links" id="site-navigation" aria-label="Hoofdnavigatie">
             <a href="../index.html">Home</a>
             <a href="overzicht.html">Reisroute</a>
             <a href="over-ons.html" class="active">Bestemmingen</a>
                 <a href="vaardigheden.html">Vaardigheden</a>
             <a href="contact.html">Contact</a>
+                <a href="presentatie.html">Presentatie</a>
+            <a href="reflectie.html">Reflectie</a>
             <button id="theme-toggle" class="theme-toggle" type="button">Dark Mode</button>
         </nav>
     </header>
@@ -30,31 +37,35 @@
 
         <section class="hero-section">
             <div class="hero-text">
-                <h1>Onze Favoriete Bestemmingen</h1>
-                <p>Tijdens onze reis hebben we twee steden uitgekozen die het ultieme Italië-gevoel uitstralen. Hieronder lees je wat deze plekken zo bijzonder maakt.</p>
+                <h1>Bestemmingen in mijn route</h1>
+                <p>In mijn planning staan Rome, Florence en Venetië. Op deze pagina vertel ik iets over Rome en Venetië; de route vind je bij Reisroute.</p>
             </div>
         </section>
 
         
-        <section class="cards-section">
+        <section class="cards-section destination-cards">
             
-            <article class="card">
-                <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=600&q=80" alt="Het Colosseum in Rome" class="card-img" style="height: 200px;">
-                <h2>1. Rome – De Eeuwige Stad</h2>
-                <p>Rome is een levendig openluchtmuseum vol geschiedenis, indrukwekkende pleinen en gezellige steegjes.</p>
-                <div style="margin-top: 12px; background: #fdfaf7; padding: 10px; border-radius: 4px; width: 100%;">
-                    <p><strong>🏛️ Hoogtepunten:</strong> Colosseum, Trevifontein & Vaticaanstad</p>
-                    <p style="margin-top: 5px;"><strong>🍝 Culinair:</strong> Authentieke Pasta Carbonara</p>
+            <article class="card destination-card">
+                <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=900&q=80" alt="Het Colosseum in Rome" class="card-img destination-image">
+                <div class="destination-copy">
+                    <h2>Rome</h2>
+                    <p>Rome is de eerste stop in mijn planning. Ik heb het Colosseum, de Trevifontein en Vaticaanstad als bezienswaardigheden gekozen.</p>
+                    <div class="destination-details">
+                        <p><strong>Hoogtepunten:</strong> Colosseum, Trevifontein en Vaticaanstad</p>
+                        <p><strong>Eettip:</strong> Pasta carbonara</p>
+                    </div>
                 </div>
             </article>
 
-            <article class="card">
-                <img src="https://images.unsplash.com/photo-1514890547357-a9ee288728e0?auto=format&fit=crop&w=600&q=80" alt="Gondels in Venetië" class="card-img" style="height: 200px;">
-                <h2>2. Venetië – Stad op het Water</h2>
-                <p>Venetië betovert iedereen met haar autovrije straten, unieke kanalen en historische bruggetjes.</p>
-                <div style="margin-top: 12px; background: #fdfaf7; padding: 10px; border-radius: 4px; width: 100%;">
-                    <p><strong>🎭 Hoogtepunten:</strong> San Marcoplein, Rialtobrug & Gondeltocht</p>
-                    <p style="margin-top: 5px;"><strong>🍹 Culinair:</strong> Cicchetti met Aperol Spritz</p>
+            <article class="card destination-card">
+                <img src="https://images.unsplash.com/photo-1514890547357-a9ee288728e0?auto=format&fit=crop&w=900&q=80" alt="Gondels in Venetië" class="card-img destination-image">
+                <div class="destination-copy">
+                    <h2>Venetië</h2>
+                    <p>Venetië is de laatste stop. Ik heb het San Marcoplein, de Rialtobrug en een tocht met een gondel op de planning gezet.</p>
+                    <div class="destination-details">
+                        <p><strong>Hoogtepunten:</strong> San Marcoplein, Rialtobrug en een gondeltocht</p>
+                        <p><strong>Eettip:</strong> Cicchetti en een Aperol Spritz</p>
+                    </div>
                 </div>
             </article>
 
@@ -67,8 +78,9 @@
         <div class="footer-content">
             <div class="footer-section">
                 <h3>Contact</h3>
-                <p>E-mail: info@schoolproject.nl</p>
-                <p>Telefoon: 010 - 123 45 67</p>
+                <a href="mailto:9033838@student.zadkine.nl">9033838@student.zadkine.nl</a>
+                <br>
+                <a href="tel:+31612345678">0612345678</a>
             </div>
             <div class="footer-section">
                 <h3>Copyright</h3>
@@ -78,5 +90,6 @@
     </footer>
 
     <script src="../js/theme.js"></script>
+    <script src="../js/nav.js"></script>
 </body>
 </html> 

@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projectpresentatie van het Italië-portfolio van Dean.">
+    <title>Projectpresentatie - Italiëportfolio</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #17241d;
+            --muted: #627067;
+            --paper: #f7f5ed;
+            --surface: #ffffff;
+            --green: #176b3a;
+            --green-dark: #0e3825;
+            --green-soft: #e7f1e9;
+            --red: #c7463d;
+            --gold: #e7b75d;
+            --line: #dce3db;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--ink);
+            background:
+                radial-gradient(ellipse at 12% 0%, rgba(35, 101, 62, 0.34), transparent 38rem),
+                #10251b;
+        }
+
+        button,
+        a {
+            font: inherit;
+        }
+
+        .deck {
+            width: min(1160px, 100%);
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 22px clamp(16px, 4vw, 48px) 28px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .deck-header,
+        .deck-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            color: #eaf1eb;
+        }
+
+        .deck-header {
+            min-height: 42px;
+            margin-bottom: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .flag-mark {
+            display: flex;
+            width: 31px;
+            height: 21px;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+        }
+
+        .flag-mark span {
+            flex: 1;
+        }
+
+        .flag-mark span:nth-child(1) { background: #159447; }
+        .flag-mark span:nth-child(2) { background: #fff; }
+        .flag-mark span:nth-child(3) { background: #d94d43; }
+
+        .deck-label {
+            color: #b8c8bd;
+            font-size: 0.86rem;
+        }
+
+        .slide-window {
+            position: relative;
+            flex: 1;
+            min-height: 640px;
+            overflow: hidden;
+            background: var(--paper);
+            border-radius: 24px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+        }
+
+        .slide {
+            display: none;
+            min-height: 640px;
+            padding: clamp(30px, 6vw, 76px);
+            align-content: center;
+            gap: 24px;
+            animation: enter 260ms ease-out;
+        }
+
+        .slide.active {
+            display: grid;
+        }
+
+        .slide-cover {
+            position: relative;
+            overflow: hidden;
+            color: #f5f7ef;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(226, 182, 91, 0.22), transparent 21rem),
+                linear-gradient(135deg, #123f2a, #0d2b1d 68%);
+        }
+
+        .slide-cover::after {
+            position: absolute;
+            right: -85px;
+            bottom: -180px;
+            width: 420px;
+            height: 420px;
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 35px rgba(255, 255, 255, 0.035),
+                0 0 0 75px rgba(255, 255, 255, 0.025);
+            content: "";
+            pointer-events: none;
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+        }
+
+        .eyebrow {
+            margin: 0 0 13px;
+            color: var(--green);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .slide-cover .eyebrow {
+            color: #e8bc69;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            max-width: 850px;
+            margin-bottom: 20px;
+            font-size: clamp(2.7rem, 7vw, 5.3rem);
+            line-height: 0.99;
+            letter-spacing: -0.055em;
+        }
+
+        h2 {
+            max-width: 800px;
+            margin-bottom: 0;
+            font-size: clamp(2rem, 4.3vw, 3.45rem);
+            line-height: 1.04;
+            letter-spacing: -0.045em;
+        }
+
+        h3 {
+            margin-bottom: 8px;
+            font-size: 1.12rem;
+            line-height: 1.2;
+        }
+
+        p {
+            margin-bottom: 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .slide-cover .lead {
+            max-width: 620px;
+            color: #d6e2d9;
+            font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+        }
+
+        .cover-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 35px;
+        }
+
+        .cover-meta span,
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            min-height: 30px;
+            padding: 6px 11px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--green-dark);
+            background: var(--green-soft);
+            font-size: 0.79rem;
+            font-weight: 700;
+        }
+
+        .cover-meta span {
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #edf4ee;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .tricolor-rule {
+            display: flex;
+            width: 104px;
+            height: 5px;
+            margin: 29px 0;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .tricolor-rule span:nth-child(1) { flex: 1; background: #159447; }
+        .tricolor-rule span:nth-child(2) { flex: 1; background: #fff; }
+        .tricolor-rule span:nth-child(3) { flex: 1; background: #d94d43; }
+
+        .slide-intro {
+            display: grid;
+            gap: 12px;
+        }
+
+        .slide-intro > p {
+            max-width: 740px;
+            font-size: 1.06rem;
+        }
+
+        .two-columns,
+        .three-columns,
+        .four-columns,
+        .five-cards {
+            display: grid;
+            gap: 14px;
+        }
+
+        .two-columns {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .three-columns {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .four-columns {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .five-cards {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+
+        .five-cards .info-card:nth-child(-n+3) {
+            grid-column: span 2;
+        }
+
+        .five-cards .info-card:nth-child(n+4) {
+            grid-column: span 3;
+        }
+
+        .info-card {
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: var(--surface);
+        }
+
+        .info-card p {
+            font-size: 0.91rem;
+        }
+
+        .card-index {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 33px;
+            height: 33px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            color: var(--green-dark);
+            background: var(--green-soft);
+            font-size: 0.83rem;
+            font-weight: 800;
+        }
+
+        .callout {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 17px 19px;
+            border-left: 4px solid var(--gold);
+            border-radius: 8px;
+            background: #fff8e9;
+        }
+
+        .callout p {
+            color: #514733;
+            font-size: 0.93rem;
+        }
+
+        .route-card {
+            position: relative;
+            min-height: 212px;
+            padding: 22px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--surface);
+        }
+
+        .route-card::before {
+            display: block;
+            width: 34px;
+            height: 4px;
+            margin-bottom: 19px;
+            border-radius: 4px;
+            background: var(--green);
+            content: "";
+        }
+
+        .route-day {
+            margin-bottom: 6px;
+            color: var(--green);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .route-card p + p {
+            margin-top: 10px;
+        }
+
+        .feature-card {
+            min-height: 190px;
+        }
+
+        .feature-card .tag {
+            margin-top: 13px;
+            font-size: 0.72rem;
+        }
+
+        .status-column {
+            padding: 22px;
+            border-radius: 16px;
+            background: #fff;
+            border: 1px solid var(--line);
+        }
+
+        .status-column h3 {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 16px;
+        }
+
+        .status-column ul {
+            display: grid;
+            gap: 13px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .status-column li {
+            position: relative;
+            padding-left: 22px;
+            color: var(--muted);
+            font-size: 0.91rem;
+            line-height: 1.5;
+        }
+
+        .status-column li::before {
+            position: absolute;
+            left: 0;
+            top: 0.05em;
+            color: var(--green);
+            font-weight: 900;
+            content: "✓";
+        }
+
+        .status-column.todo li::before {
+            color: var(--red);
+            content: "→";
+        }
+
+        .priority {
+            display: inline-flex;
+            margin-bottom: 12px;
+            color: var(--green);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .demo-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            margin-top: 16px;
+            padding: 0 18px;
+            border-radius: 10px;
+            color: #fff;
+            background: var(--green);
+            font-weight: 750;
+            text-decoration: none;
+            transition: background 150ms ease, transform 150ms ease;
+        }
+
+        .demo-link:hover {
+            background: #0e5830;
+            transform: translateY(-1px);
+        }
+
+        .demo-link:focus-visible,
+        .control-button:focus-visible {
+            outline: 3px solid #e8bc69;
+            outline-offset: 3px;
+        }
+
+        .deck-controls {
+            min-height: 74px;
+            padding-top: 14px;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .control-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 104px;
+            min-height: 42px;
+            padding: 0 14px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 10px;
+            color: #f2f6f2;
+            background: rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+            transition: background 150ms ease, opacity 150ms ease;
+        }
+
+        .control-button:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.17);
+        }
+
+        .control-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .slide-count {
+            min-width: 80px;
+            color: #eaf1eb;
+            font-size: 0.88rem;
+            text-align: center;
+        }
+
+        .keyboard-hint {
+            color: #b8c8bd;
+            font-size: 0.8rem;
+        }
+
+        .progress-track {
+            height: 3px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .progress-value {
+            width: 12.5%;
+            height: 100%;
+            background: #e8bc69;
+            transition: width 180ms ease;
+        }
+
+        @keyframes enter {
+            from {
+                opacity: 0;
+                transform: translateY(7px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 760px) {
+            .slide-window {
+                flex: 0 0 auto;
+                min-height: 0;
+                overflow: visible;
+            }
+
+            .slide {
+                min-height: 0;
+            }
+
+            .slide-cover {
+                min-height: 680px;
+            }
+
+            .slide-cover::after {
+                display: none;
+            }
+
+            .slide {
+                padding: 30px 24px;
+            }
+
+            .three-columns,
+            .four-columns {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .route-card {
+                min-height: 0;
+                padding: 16px;
+            }
+
+            .keyboard-hint,
+            .deck-label {
+                display: none;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .deck {
+                padding: 12px 10px 16px;
+            }
+
+            .slide-window {
+                min-height: 0;
+                border-radius: 17px;
+            }
+
+            .slide {
+                gap: 18px;
+                padding: 26px 19px;
+            }
+
+            .slide-intro > p {
+                font-size: 0.96rem;
+            }
+
+            .two-columns,
+            .three-columns,
+            .four-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .five-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .five-cards .info-card:nth-child(n) {
+                grid-column: span 1;
+            }
+
+            .info-card,
+            .status-column {
+                padding: 15px;
+            }
+
+            .feature-card,
+            .route-card {
+                min-height: 0;
+            }
+
+            .deck-controls {
+                flex-wrap: wrap;
+                justify-content: center;
+                min-height: 96px;
+            }
+
+            .control-button {
+                min-width: 94px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .deck {
+                display: block;
+                width: auto;
+                min-height: 0;
+                padding: 0;
+            }
+
+            .deck-header,
+            .deck-controls {
+                display: none;
+            }
+
+            .slide-window {
+                min-height: 0;
+                overflow: visible;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .slide,
+            .slide.active {
+                display: grid !important;
+                min-height: 180mm;
+                break-after: page;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="deck">
+        <header class="deck-header">
+            <div class="brand">
+                <span class="flag-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>Dean · Italiëportfolio</span>
+            </div>
+            <a class="deck-label" href="../index.html">Terug naar alle pagina's</a>
+        </header>
+
+        <div class="progress-track" aria-hidden="true">
+            <div id="progress-value" class="progress-value"></div>
+        </div>
+
+        <main class="slide-window" id="slide-window" aria-label="Projectpresentatie">
+            <section class="slide slide-cover active" aria-hidden="false" aria-labelledby="slide-title-1">
+                <div class="cover-content">
+                    <p class="eyebrow">Mijn project</p>
+                    <h1 id="slide-title-1" tabindex="-1">Mijn Italiëwebsite</h1>
+                    <div class="tricolor-rule" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <p class="lead">Voor school heb ik een website gemaakt rond een reisroute door Italië. Ik heb de planning voor acht dagen gemaakt en de site opgebouwd met HTML, CSS en JavaScript.</p>
+                    <div class="cover-meta">
+                        <span>Gemaakt door Dean</span>
+                        <span>Portfolio over Italië</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="slide" aria-hidden="true" aria-labelledby="slide-title-2">
+                <div class="slide-intro">
+                    <p class="eyebrow">01 · Waarom deze website?</p>
+                    <h2 id="slide-title-2" tabindex="-1">Wat ik met de website wilde doen</h2>
+                    <p>Ik wilde de route en informatie over de steden op één plek zetten, zodat je niet op verschillende plekken hoeft te zoeken.</p>
+                </div>
+                <div class="two-columns">
+                    <article class="info-card">
+                        <span class="card-index">01</span>
+                        <h3>Wat je kunt vinden</h3>
+                        <p>De route staat op een aparte pagina. Bij Rome en Venetië staan bezienswaardigheden en eettips.</p>
+                    </article>
+                    <article class="info-card">
+                        <span class="card-index">02</span>
+                        <h3>Wat ik heb geoefend</h3>
+                        <p>Ik heb pagina’s opgebouwd met HTML en CSS en er functies met JavaScript aan toegevoegd.</p>
+                    </article>
+                </div>
+                <div class="callout">
+                    <p><strong>Mijn doel:</strong> de belangrijkste onderdelen moeten via het menu snel te vinden zijn.</p>
+                </div>
+            </section>
+
+            <section class="slide" aria-hidden="true" aria-labelledby="slide-title-3">
+                <div class="slide-intro">
+                    <p class="eyebrow">02 · De pagina’s</p>
+                    <h2 id="slide-title-3" tabindex="-1">Wat staat er op de website?</h2>
+                    <p>Dit zijn de vijf hoofdonderdelen van de website.</p>
+                </div>
+                <div class="five-cards">
+                    <article class="info-card">
+                        <span class="card-index">01</span>
+                        <h3>Home</h3>
+                        <p>Een korte intro, de countdown en links naar andere pagina’s.</p>
+                    </article>
+                    <article class="info-card">
+                        <span class="card-index">02</span>
+                        <h3>Reisroute</h3>
+                        <p>De planning per stad, met activiteiten en vervoer.</p>
+                    </article>
+                    <article class="info-card">
+                        <span class="card-index">03</span>
+                        <h3>Bestemmingen</h3>
+                        <p>Informatie over Rome en Venetië, met een paar tips.</p>
+                    </article>
+                    <article class="info-card">
+                        <span class="card-index">04</span>
+                        <h3>Vaardigheden</h3>
+                        <p>Een overzicht van wat ik tijdens het bouwen heb gebruikt.</p>
+                    </article>
+                    <article class="info-card">
+                        <span class="card-index">05</span>
+                        <h3>Contact</h3>
+                        <p>Een formulier en de directe contactgegevens.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="slide" aria-hidden="true" aria-labelledby="slide-title-4">
+                <div class="slide-intro">
+                    <p class="eyebrow">03 · De reis</p>
+                    <h2 id="slide-title-4" tabindex="-1">De route in het kort</h2>
+                    <p>Ik heb de reis over acht dagen verdeeld: eerst Rome, dan Florence en als laatste Venetië.</p>
+                </div>
+                <div class="three-columns">
+                    <article class="route-card">
+                        <p class="route-day">Dag 1–3</p>
+                        <h3>Rome</h3>
+                        <p>Colosseum, Forum Romanum en Trevifontein.</p>
+                        <p><strong>Vervoer:</strong> vliegtuig en metro.</p>
+                    </article>
+                    <article class="route-card">
+                        <p class="route-day">Dag 4–5</p>
+                        <h3>Florence</h3>
+                        <p>De Dom, Ponte Vecchio en het Uffizi Museum.</p>
+                        <p><strong>Vervoer:</strong> trein.</p>
+                    </article>
+                    <article class="route-card">
+                        <p class="route-day">Dag 6–8</p>
+                        <h3>Venetië</h3>
+                        <p>Gondeltocht over het Grand Canal en het San Marcoplein.</p>
+                        <p><strong>Vervoer:</strong> vaporetto (waterbus).</p>
+                    </article>
+                </div>
+                <div class="callout">
+                    <p>Op de bestemmingspagina staan ook eettips: carbonara in Rome en cicchetti met Aperol Spritz in Venetië.</p>
+                </div>
+            </section>
+
+            <section class="slide" aria-hidden="true" aria-labelledby="slide-title-5">
+                <div class="slide-intro">
+                    <p class="eyebrow">04 · Wat werkt er al?</p>
+                    <h2 id="slide-title-5" tabindex="-1">Wat ik met JavaScript heb toegevoegd</h2>
+                    <p>De site bestaat uit losse HTML-pagina’s. De themaknop, begroeting en countdown werken met JavaScript.</p>
+                </div>
+                <div class="three-columns">
+                    <article class="info-card feature-card">
+                        <span class="card-index">UI</span>
+                        <h3>Licht en donker</h3>
+                        <p>Met de knop kun je het thema wisselen. De browser onthoudt je keuze.</p>
+                        <span class="tag">localStorage</span>
+                    </article>
+                    <article class="info-card feature-card">
+                        <span class="card-index">Tijd</span>
+                        <h3>Persoonlijke begroeting</h3>
+                        <p>Als je de website opent, krijg je op bepaalde tijden een begroeting voor Dean.</p>
+                        <span class="tag">06–23 uur</span>
+                    </article>
+                    <article class="info-card feature-card">
+                        <span class="card-index">Datum</span>
+                        <h3>Projectcountdown</h3>
+                        <p>Op de startpagina loopt een teller af naar 18 december 2026 om 23:59.</p>
+                        <span class="tag">dagen · uren · minuten · seconden</span>
+                    </article>
+                </div>
+            </section>
+
+            <section class="slide" aria-hidden="true" aria-labelledby="slide-title-6">
+                <div class="slide-intro">
+                    <p class="eyebrow">05 · Wat moet nog gebeuren?</p>
+                    <h2 id="slide-title-6" tabindex="-1">Wat werkt er al en wat nog niet?</h2>
+                    <p>Dit werkt op dit moment, en dit moet ik nog aanpakken.</p>
+                </div>
+                <div class="two-columns">
+                    <article class="status-column">
+                        <h3><span aria-hidden="true">✓</span> Dit staat erop</h3>
+                        <ul>
+                            <li>Vijf pagina’s die je via het menu kunt openen.</li>
+                            <li>De route en informatie over de bestemmingen.</li>
+                            <li>Een donker thema en een countdown op de startpagina.</li>
+                            <li>Een contactpagina met invulvelden en contactgegevens.</li>
+                        </ul>
+                    </article>
+                    <article class="status-column todo">
+                        <h3><span aria-hidden="true">→</span> Dit moet ik nog doen</h3>
+                        <ul>
+                            <li>Het formulier verstuurt geen bericht. De knop controleert de verplichte velden niet en wist ze na de melding.</li>
+                            <li>De website onthoudt de keuze bij de cookiemelding niet.</li>
+                            <li>De deadline staat vast in de code en moet later worden aangepast.</li>
+                            <li>Tussen 23:00 en 06:00 verschijnt geen begroeting.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section class="slide" aria-hidden="true" aria-labelledby="slide-title-7">
+                <div class="slide-intro">
+                    <p class="eyebrow">06 · Wat zou ik hierna doen?</p>
+                    <h2 id="slide-title-7" tabindex="-1">Wat ik hierna wil aanpakken</h2>
+                    <p>Mijn eerstvolgende stappen zijn:</p>
+                </div>
+                <div class="four-columns">
+                    <article class="info-card">
+                        <span class="priority">Eerst</span>
+                        <h3>Contactformulier afmaken</h3>
+                        <p>Nu verschijnt alleen een bedankmelding. Ik wil zorgen dat een bericht ook echt wordt verstuurd.</p>
+                    </article>
+                    <article class="info-card">
+                        <span class="priority">Daarna</span>
+                        <h3>Deadline aanpassen</h3>
+                        <p>Ik wil de datum op één plek kunnen wijzigen en controleren wat er gebeurt als die voorbij is.</p>
+                    </article>
+                    <article class="info-card">
+                        <span class="priority">Ook</span>
+                        <h3>Cookiemelding bekijken</h3>
+                        <p>Ik moet nagaan of de website cookies nodig heeft. Als de melding blijft, moet de keuze onthouden worden.</p>
+                    </article>
+                    <article class="info-card">
+                        <span class="priority">Tot slot</span>
+                        <h3>Alles nog eens testen</h3>
+                        <p>Ik wil de pagina’s nalopen op een telefoon en controleren of de links en het formulier goed werken.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="slide" aria-hidden="true" aria-labelledby="slide-title-8">
+                <div class="slide-intro">
+                    <p class="eyebrow">07 · Even laten zien</p>
+                    <h2 id="slide-title-8" tabindex="-1">Zo laat ik mijn website zien</h2>
+                    <p>Tijdens de demo loop ik de belangrijkste pagina’s langs en laat ik de functies zien.</p>
+                </div>
+                <div class="two-columns">
+                    <article class="info-card">
+                        <span class="card-index">Demo</span>
+                        <h3>Wat ik laat zien</h3>
+                        <p>De startpagina, de begroeting, het donkere thema, de countdown, de route en het contactformulier.</p>
+                        <a class="demo-link" href="../index.html">Open mijn website</a>
+                    </article>
+                    <article class="info-card">
+                        <span class="card-index">Besluiten</span>
+                        <h3>Dit wil ik nog bespreken</h3>
+                        <p>Waar moet een contactbericht naartoe? Is de cookiemelding nodig? En op welke telefoons en browsers moet ik de site testen?</p>
+                    </article>
+                </div>
+                <div class="callout">
+                    <p><strong>Kort gezegd:</strong> de basis van mijn website staat. Het contactformulier afmaken en de site goed testen zijn mijn volgende stappen.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="deck-controls">
+            <div class="control-group">
+                <button id="previous-slide" class="control-button" type="button" aria-label="Vorige slide">← Vorige</button>
+                <span id="slide-count" class="slide-count" aria-live="polite">1 / 8</span>
+                <button id="next-slide" class="control-button" type="button" aria-label="Volgende slide">Volgende →</button>
+            </div>
+            <span class="keyboard-hint">Gebruik ← → of spatie om te navigeren</span>
+        </footer>
+    </div>
+
+    <script>
+        const slides = Array.from(document.querySelectorAll(".slide"));
+        const previousButton = document.getElementById("previous-slide");
+        const nextButton = document.getElementById("next-slide");
+        const slideCount = document.getElementById("slide-count");
+        const progressValue = document.getElementById("progress-value");
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            currentSlide = Math.max(0, Math.min(index, slides.length - 1));
+
+            slides.forEach((slide, slideIndex) => {
+                const isActive = slideIndex === currentSlide;
+                slide.classList.toggle("active", isActive);
+                slide.setAttribute("aria-hidden", String(!isActive));
+            });
+
+            slideCount.textContent = `${currentSlide + 1} / ${slides.length}`;
+            previousButton.disabled = currentSlide === 0;
+            nextButton.disabled = currentSlide === slides.length - 1;
+            progressValue.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+        }
+
+        previousButton.addEventListener("click", () => showSlide(currentSlide - 1));
+        nextButton.addEventListener("click", () => showSlide(currentSlide + 1));
+
+        document.addEventListener("keydown", (event) => {
+            if (event.altKey || event.ctrlKey || event.metaKey) return;
+
+            if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
+                event.preventDefault();
+                showSlide(currentSlide + 1);
+            } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+                event.preventDefault();
+                showSlide(currentSlide - 1);
+            } else if (event.key === "Home") {
+                showSlide(0);
+            } else if (event.key === "End") {
+                showSlide(slides.length - 1);
+            }
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>

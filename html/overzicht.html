@@ -14,12 +14,19 @@
             <img src="https://flagcdn.com/w40/it.png" alt="Italië vlag" class="profile-pic">
             <span>Portfolio</span>
         </div>
-        <nav class="nav-links">
+        <button class="menu-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="site-navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="nav-links" id="site-navigation" aria-label="Hoofdnavigatie">
             <a href="../index.html">Home</a>
             <a href="overzicht.html" class="active">Reisroute</a>
             <a href="over-ons.html">Bestemmingen</a>
             <a href="vaardigheden.html">Vaardigheden</a>
             <a href="contact.html">Contact</a>
+            <a href="presentatie.html">Presentatie</a>
+            <a href="reflectie.html">Reflectie</a>
             <button id="theme-toggle" class="theme-toggle" type="button">Dark Mode</button>
         </nav>
     </header>
@@ -29,7 +36,7 @@
         <section class="hero-section">
             <div class="hero-text">
                 <h1>De Reisroute</h1>
-                <p>Hieronder zie je het overzicht van de planning van dag tot dag door Italië.</p>
+                <p>Dit is de route die ik voor de reis heb gepland: Rome, Florence en daarna Venetië.</p>
             </div>
         </section>
 
@@ -75,8 +82,9 @@
         <div class="footer-content">
             <div class="footer-section">
                 <h3>Contact</h3>
-                <p>E-mail: info@schoolproject.nl</p>
-                <p>Telefoon: 010 - 123 45 67</p>
+                <a href="mailto:9033838@student.zadkine.nl">9033838@student.zadkine.nl</a>
+                <br>
+                <a href="tel:+31612345678">0612345678</a>
             </div>
             <div class="footer-section">
                 <h3>Copyright</h3>
@@ -86,5 +94,6 @@
     </footer>
 
     <script src="../js/theme.js"></script>
+    <script src="../js/nav.js"></script>
 </body>
 </html>

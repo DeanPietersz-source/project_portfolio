@@ -27,6 +27,36 @@ body {
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid #009246;
+    border-radius: 4px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    width: 20px;
+    height: 2px;
+    background-color: #176b3a;
+}
+
+.menu-toggle:focus-visible {
+    outline: 3px solid #176b3a;
+    outline-offset: 3px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
 .logo {
     display: flex;
     align-items: center;
@@ -133,9 +163,14 @@ body {
 }
 
 .cards-section {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
-    justify-content: space-between;
+}
+
+.destination-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
 }
 
 .card {
@@ -176,6 +211,46 @@ body {
 .card p {
     font-size: 14px;
     color: #555;
+}
+
+.destination-card {
+    align-items: stretch;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid #d6dfd8;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+
+.destination-card .destination-image {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.destination-copy {
+    padding: 22px;
+}
+
+.destination-copy h2 {
+    margin-bottom: 8px;
+}
+
+.destination-details {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 8px;
+    background-color: #f3f7f4;
+}
+
+.destination-details p + p {
+    margin-top: 8px;
+}
+
+.cards-section .submit-btn {
+    margin-top: auto;
 }
 
 .contact-cta {
@@ -220,8 +295,50 @@ body {
     .countdown-values {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .cards-section {
+        grid-template-columns: 1fr;
+    }
 }
 
+@media (max-width: 960px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 12px 20px;
+    }
+
+    .nav-links {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding-top: 12px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .menu-ready .nav-links:not(.is-open) {
+        display: none;
+    }
+
+    .nav-links a {
+        margin-left: 0;
+        padding: 8px 4px;
+    }
+
+    .nav-links .theme-toggle {
+        align-self: flex-start;
+        margin-top: 4px;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 960px) {
+    .cards-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
 .route-tabel {
     width: 100%;
@@ -243,6 +360,113 @@ body {
 
 .route-tabel tr:nth-child(even) {
     background-color: #f9f9f9;
+}
+
+.reflection-document {
+    max-width: 1000px;
+}
+
+.reflection-document h1 {
+    margin-bottom: 10px;
+}
+
+.reflection-intro {
+    max-width: 70ch;
+    margin-bottom: 24px;
+    color: #59645d;
+}
+
+.reflection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.reflection-section {
+    padding: 22px;
+    background-color: #ffffff;
+    border: 1px solid #dfe5df;
+    border-left: 4px solid #009246;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.reflection-section h2 {
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+.reflection-section p {
+    line-height: 1.65;
+}
+
+.reflection-section ul,
+.reflection-section ol {
+    padding-left: 24px;
+}
+
+.reflection-action {
+    grid-column: 1 / -1;
+}
+
+.reflection-section li + li {
+    margin-top: 8px;
+}
+
+.reflection-print {
+    margin-top: 4px;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .reflection-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reflection-action {
+        grid-column: auto;
+    }
+}
+
+@media print {
+    body,
+    body.dark-mode {
+        background: #ffffff;
+        color: #111111;
+    }
+
+    .navbar,
+    .reflection-print {
+        display: none;
+    }
+
+    .main-container,
+    .reflection-document {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .reflection-grid {
+        display: block;
+    }
+
+    .reflection-section {
+        break-inside: avoid;
+        margin-bottom: 0;
+        padding: 14px 0;
+        border: 0;
+        border-bottom: 1px solid #cccccc;
+        box-shadow: none;
+    }
+
+    .reflection-section h2,
+    .reflection-section p,
+    .reflection-section li,
+    .reflection-intro,
+    .reflection-document h1 {
+        color: #111111 !important;
+    }
 }
 
 body {

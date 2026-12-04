@@ -1,5 +1,3 @@
-alert("De pop up werkt!")
-
 const countdownElements = {
   days: document.getElementById("countdown-days"),
   hours: document.getElementById("countdown-hours"),

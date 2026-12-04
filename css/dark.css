@@ -29,6 +29,7 @@ body.dark-mode .hero-text-box,
 body.dark-mode .hero-image-frame,
 body.dark-mode .wireframe-small-box,
 body.dark-mode .card,
+body.dark-mode .reflection-section,
 body.dark-mode .contact-cta,
 body.dark-mode .countdown-section {
     background-color: #232925;
@@ -58,13 +59,26 @@ body.dark-mode .nav-links a.active {
 body.dark-mode .hero-text-box,
 body.dark-mode .hero-image-frame,
 body.dark-mode .card,
+body.dark-mode .reflection-section,
 body.dark-mode .contact-cta,
 body.dark-mode .countdown-section,
 body.dark-mode .wireframe-small-box {
     border-color: #59645d;
 }
 
+body.dark-mode .reflection-section {
+    border-left-color: #70d69b;
+}
+
+body.dark-mode .reflection-intro {
+    color: #c6d0c8;
+}
+
 body.dark-mode .countdown-unit {
+    background-color: #303832;
+}
+
+body.dark-mode .destination-details {
     background-color: #303832;
 }
 
