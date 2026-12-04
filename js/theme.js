@@ -1,13 +1,12 @@
 const themeButton = document.getElementById("theme-toggle");
 const savedTheme = localStorage.getItem("portfolio-theme");
+const rootElement = document.documentElement;
 
-if (savedTheme === "dark") {
-  document.body.classList.add("dark-mode");
-}
+rootElement.dataset.theme = savedTheme === "dark" ? "dark" : "light";
 
 if (themeButton) {
   const updateThemeButton = () => {
-    const isDarkMode = document.body.classList.contains("dark-mode");
+    const isDarkMode = rootElement.dataset.theme === "dark";
     themeButton.textContent = isDarkMode ? "Light mode" : "Dark mode";
     themeButton.setAttribute("aria-pressed", String(isDarkMode));
   };
@@ -15,8 +14,9 @@ if (themeButton) {
   updateThemeButton();
 
   themeButton.addEventListener("click", () => {
-    const isDarkMode = document.body.classList.toggle("dark-mode");
-    localStorage.setItem("portfolio-theme", isDarkMode ? "dark" : "light");
+    const nextTheme = rootElement.dataset.theme === "dark" ? "light" : "dark";
+    rootElement.dataset.theme = nextTheme;
+    localStorage.setItem("portfolio-theme", nextTheme);
     updateThemeButton();
   });
 }

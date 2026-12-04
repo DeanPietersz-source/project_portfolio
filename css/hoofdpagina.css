@@ -7,8 +7,8 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #FAF5EF; 
-    color: #333;
+    background-color: var(--color-background);
+    color: var(--color-text);
     line-height: 1.6;
 }
 
@@ -22,9 +22,9 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #ffffff;
+    background-color: var(--color-surface);
     padding: 15px 30px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    box-shadow: var(--shadow-navbar);
 }
 
 .menu-toggle {
@@ -35,20 +35,20 @@ body {
     justify-content: center;
     align-items: center;
     gap: 5px;
-    border: 1px solid #009246;
+    border: 1px solid var(--color-accent);
     border-radius: 4px;
-    background: #ffffff;
+    background: var(--color-surface);
     cursor: pointer;
 }
 
 .menu-toggle span {
     width: 20px;
     height: 2px;
-    background-color: #176b3a;
+    background-color: var(--color-accent-strong);
 }
 
 .menu-toggle:focus-visible {
-    outline: 3px solid #176b3a;
+    outline: 3px solid var(--color-accent-strong);
     outline-offset: 3px;
 }
 
@@ -63,7 +63,7 @@ body {
     gap: 10px;
     font-weight: bold;
     font-size: 20px;
-    color: #333;
+    color: var(--color-text);
 }
 
 .profile-pic {
@@ -71,13 +71,13 @@ body {
     height: 32px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid #009246;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    border: 2px solid var(--color-accent);
+    box-shadow: var(--shadow-profile-pic);
 }
 
 .nav-links a {
     text-decoration: none;
-    color: #555;
+    color: var(--color-text-muted);
     margin-left: 20px;
     font-weight: 500;
     transition: color 0.2s;
@@ -85,7 +85,7 @@ body {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: #009246;
+    color: var(--color-accent);
 }
 
 .wireframe-hero {
@@ -96,8 +96,8 @@ body {
 
 .hero-text-box {
     flex: 1;
-    background: #ffffff;
-    border: 2px dashed #333; 
+    background: var(--color-surface);
+    border: 2px dashed var(--color-border-strong);
     padding: 25px;
     border-radius: 4px;
 }
@@ -105,13 +105,13 @@ body {
 .hero-text-box h1 {
     font-size: 28px;
     margin-bottom: 15px;
-    color: #111;
+    color: var(--color-text-strong);
 }
 
 .hero-image-frame {
     flex: 1;
-    border: 2px solid #333; 
-    background: #fff;
+    border: 2px solid var(--color-border-strong);
+    background: var(--color-surface);
     padding: 4px;
     min-height: 280px;
 }
@@ -126,8 +126,8 @@ body {
 .countdown-section {
     margin-bottom: 30px;
     padding: 25px;
-    background-color: #ffffff;
-    border: 2px dashed #333;
+    background-color: var(--color-surface);
+    border: 2px dashed var(--color-border-strong);
     border-radius: 4px;
     text-align: center;
 }
@@ -147,12 +147,12 @@ body {
     display: flex;
     flex-direction: column;
     padding: 14px 8px;
-    background-color: #f3f7f4;
+    background-color: var(--color-surface-muted);
     border-radius: 4px;
 }
 
 .countdown-unit span:first-child {
-    color: #176b3a;
+    color: var(--color-accent-strong);
     font-size: 30px;
     font-weight: bold;
     line-height: 1.2;
@@ -174,8 +174,8 @@ body {
 }
 
 .card {
-    background-color: #ffffff;
-    border: 2px dashed #333; 
+    background-color: var(--color-surface);
+    border: 2px dashed var(--color-border-strong);
     border-radius: 4px;
     padding: 20px;
     flex: 1;
@@ -189,9 +189,9 @@ body {
 .wireframe-small-box {
     width: 80px;
     height: 80px;
-    border: 2px solid #333; 
+    border: 2px solid var(--color-border-strong);
     padding: 2px;
-    background: #fff;
+    background: var(--color-surface);
     margin-bottom: 15px;
 }
 
@@ -205,21 +205,21 @@ body {
 .card h2 {
     font-size: 20px;
     margin-bottom: 10px;
-    color: #111;
+    color: var(--color-text-strong);
 }
 
 .card p {
     font-size: 14px;
-    color: #555;
+    color: var(--color-text-muted);
 }
 
 .destination-card {
     align-items: stretch;
     overflow: hidden;
     padding: 0;
-    border: 1px solid #d6dfd8;
+    border: 1px solid var(--color-border-soft);
     border-radius: 12px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow-card);
     text-align: left;
 }
 
@@ -242,7 +242,7 @@ body {
     margin-top: 16px;
     padding: 14px;
     border-radius: 8px;
-    background-color: #f3f7f4;
+    background-color: var(--color-surface-muted);
 }
 
 .destination-details p + p {
@@ -256,8 +256,8 @@ body {
 .contact-cta {
     margin-top: 30px;
     padding: 30px;
-    background-color: #ffffff;
-    border: 2px dashed #333;
+    background-color: var(--color-surface);
+    border: 2px dashed var(--color-border-strong);
     border-radius: 4px;
     text-align: center;
     display: flex;
@@ -267,8 +267,8 @@ body {
 }
 
 .submit-btn {
-    background-color: #009246;
-    color: white;
+    background-color: var(--color-button-background);
+    color: var(--color-on-accent);
     padding: 10px 20px;
     border: none;
     border-radius: 4px;
@@ -277,10 +277,10 @@ body {
 }
 
 .site-footer {
-    background-color: #ffffff;
+    background-color: var(--color-surface);
     margin-top: 50px;
     padding: 25px 0;
-    border-top: 1px solid #eaeaea;
+    border-top: 1px solid var(--color-divider);
 }
 
 .footer-content {
@@ -349,17 +349,17 @@ body {
 .route-tabel th, 
 .route-tabel td {
     padding: 12px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-border);
     text-align: left;
 }
 
 .route-tabel th {
-    background-color: #009246;
-    color: white;
+    background-color: var(--color-button-background);
+    color: var(--color-on-accent);
 }
 
 .route-tabel tr:nth-child(even) {
-    background-color: #f9f9f9;
+    background-color: var(--color-surface-alt);
 }
 
 .reflection-document {
@@ -373,7 +373,7 @@ body {
 .reflection-intro {
     max-width: 70ch;
     margin-bottom: 24px;
-    color: #59645d;
+    color: var(--color-text-subtle);
 }
 
 .reflection-grid {
@@ -384,11 +384,11 @@ body {
 
 .reflection-section {
     padding: 22px;
-    background-color: #ffffff;
-    border: 1px solid #dfe5df;
-    border-left: 4px solid #009246;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-left: 4px solid var(--color-accent);
     border-radius: 8px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--shadow-reflection);
 }
 
 .reflection-section h2 {
@@ -429,8 +429,7 @@ body {
 }
 
 @media print {
-    body,
-    body.dark-mode {
+    body {
         background: #ffffff;
         color: #111111;
     }
@@ -467,23 +466,4 @@ body {
     .reflection-document h1 {
         color: #111111 !important;
     }
-}
-
-body {
-  background-color: #ffffff;
-  color: #111111;
-}
-
-body.dark-mode {
-  background-color: #121212;
-  color: #f5f5f5;
-}
-
-body.dark-mode .hero-text-box {
-  background-color: #1e1e1e;
-  color: rgb(224, 218, 218);
-}
-
-body.dark-mode #hero-text-h1 {
-  color: rgb(224, 218, 218);
 }
