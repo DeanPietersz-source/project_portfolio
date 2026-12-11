@@ -34,27 +34,36 @@ if (Object.values(countdownElements).every(Boolean) && countdownStatus) {
   updateCountdown();
 }
 
-const afbeeldingen = document.querySelectorAll("img");
+console.log(
+  `[Pagina geladen] ${document.title} (${window.location.pathname.split("/").pop() || "index.html"})`,
+);
 
-afbeeldingen.forEach((afbeelding, index) => {
+document.querySelectorAll("img").forEach((afbeelding, index) => {
   afbeelding.addEventListener("mouseenter", () => {
-    const naam = afbeelding.alt || `afbeelding ${index + 1}`;
-    console.log(`Gebruiker hovert over plaatje: ${naam}`);
+    const naam = afbeelding.alt?.trim() || `Plaatje ${index + 1}`;
+    console.log(`[Hover] Gebruiker hovert over afbeelding: "${naam}"`);
   });
 });
 
-const links = document.querySelectorAll("a");
-
-links.forEach((link) => {
+document.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
-    console.log(`Gebruiker heeft geklikt op link: ${link.textContent.trim()}`);
+    const tekst = link.textContent.trim() || "Link zonder tekst";
+    console.log(`[Klik] Gebruiker heeft geklikt op link: "${tekst}"`);
   });
 });
 
-const knoppen = document.querySelectorAll("button");
-
-knoppen.forEach((knop) => {
+document.querySelectorAll("button").forEach((knop) => {
   knop.addEventListener("click", () => {
-    console.log(`Gebruiker heeft geklikt op knop: ${knop.textContent.trim()}`);
+    const tekst =
+      knop.textContent.trim() ||
+      knop.getAttribute("aria-label") ||
+      "Knop zonder tekst";
+    console.log(`[Klik] Gebruiker heeft geklikt op knop: "${tekst}"`);
+  });
+});
+
+document.querySelectorAll("form").forEach((formulier) => {
+  formulier.addEventListener("submit", () => {
+    console.log(`[Formulier] Gebruiker heeft een formulier verzonden`);
   });
 });

@@ -2,24 +2,13 @@
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
-    <title>Mijn eerste JavaScript</title>
-    <link rel="stylesheet" href="../css/dark.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM-opdracht</title>
+    <script src="../js/dom-oefening.js" defer></script>
 </head>
 <body>
-
-    <button id="theme-toggle" class="theme-toggle" type="button">Dark Mode</button>
-    <h1>Welkom!</h1>
-
-    <button onclick="begroeten()">
-        Klik hier
-    </button>
-
-    <script>
-        function begroeten() {
-            alert("Hallo! Dean Welkom bij JavaScript.");
-        }
-    </script>
-    <script src="../js/theme.js"></script>
-
+    <h1 id="opdracht-titel">Mijn eerste DOM-opdracht</h1>
+    <p id="opdracht-tekst">Klik op de knop om de tekst te veranderen.</p>
+    <button id="opdracht-knop" type="button">Verander de pagina</button>
 </body>
 </html>
